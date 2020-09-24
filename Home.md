@@ -1,6 +1,79 @@
 # cupload.js
 
 
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>cupload例子</title>
+</head>
+<body>
+<p>简单使用</p>
+<div id="cupload-1"></div>
+<p>多图上传(3张)</p>
+<div id="cupload-2"></div>
+<p>异步上传(3张)[请在php环境下运行，否则会出现未知错误]</p>
+<div id="cupload-3"></div>
+<p>大小限制(3张，最大2M)</p>
+<div id="cupload-4"></div>
+<p>像素限制(3张，最大(w*h)800*800)</p>
+<div id="cupload-5"></div>
+<p>初始化加载图片(5张, 已有三张)</p>
+<div id="cupload-6"></div>
+<p>post提交模式(3张)[请在php环境下运行，否则会出现未知错误]</p>
+<form method="post" action="./form.php">
+<div id="cupload-7"></div>
+<button type="submit">提交</button>
+</form>
+</body>
+<script src="static/js/cupload.js"></script>
+<script type="text/javascript">
+		var cupload1 = new Cupload ({
+			ele: '#cupload-1',
+		});
+
+		var cupload2 = new Cupload ({
+			ele: '#cupload-2',
+			num: 3,
+		});
+
+		var cupload3 = new Cupload ({
+			ele	 : '#cupload-3',
+			name : 'image',
+			num  : 3,
+			url  : './upload.php',
+		});
+
+		var cupload4 = new Cupload ({
+			ele	 : '#cupload-4',
+			num  : 3,
+			maxSize: 2048,
+		});
+
+		var cupload5 = new Cupload ({
+			ele	 : '#cupload-5',
+			num  : 3,
+			maxWidth: 800,
+    		maxHeight: 800,
+		});
+
+		var cupload6 = new Cupload ({
+			ele	 : '#cupload-6',
+			num  : 5,
+			data : ["./static/image/1.jpg", "./static/image/2.png", "./static/image/3.png"],
+		});
+
+		var cupload7 = new Cupload ({
+			ele	: '#cupload-7',
+			name: 'image',
+			num	: 3,
+		});
+
+
+	</script>
+</html>
+
+
 (function(window,document){var Cupload=function(options){if(!(this instanceof Cupload)){return new Cupload(options)}
 this.localValue={ele:'#cupload',name:'image',num:1,width:148,height:148,}
 this.opt=this.extend(this.localValue,options,true)
